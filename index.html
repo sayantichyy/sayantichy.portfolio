@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Sayanti Chowdhury – Portfolio</title>
-<meta name="claude:search" content="Personal 3D portfolio website of a computer science student. A rotating Three.js core with orbiting section nodes, tilting project cards, skills, certifications, achievements and contact links. Similar to a developer resume site or interactive CV.">
+<meta name="claude:search" content="Personal 3D portfolio website of a computer science student. A rotating Three.js core with orbiting section nodes, tilting project cards, skills, certifications, achievements and contact links. Similar to a developer resume site or interactive CV. Dark terminal and cybersecurity theme with a glowing grid.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1030;--fg:#eef0ff;--muted:#a4abd4;--a:#7aa7ff;--b:#8fb8ff;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--p1:0x7aa7ff;--p2:0x5eb3a8;--h:#ffc46b;--hs:#ffffff;
+:root{--bg:#070b14;--fg:#e4eaf5;--muted:#93a1ba;--a:#22d3ee;--b:#4ade80;--card:rgba(34,211,238,.05);--line:rgba(34,211,238,.18);--p1:0x22d3ee;--p2:0x4ade80;--h:#ffc46b;--hs:#ffffff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1030}}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f7fb;--fg:#141a3c;--muted:#4b5380;--a:#1d4ed8;--b:#1d4ed8;--card:rgba(255,255,255,.8);--line:rgba(20,26,60,.14);--p1:0x1d4ed8;--p2:0x0f766e;--h:#b45309;--hs:#0a0f2c}}
-:root[data-theme="dark"]{--bg:#0b1030}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b14}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f7fa;--fg:#0f1b2d;--muted:#475569;--a:#0e7490;--b:#15803d;--card:rgba(255,255,255,.85);--line:rgba(14,116,144,.25);--p1:0x0e7490;--p2:0x15803d;--h:#b45309;--hs:#0a0f2c}}
+:root[data-theme="dark"]{--bg:#070b14}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 "Open Sans",system-ui,sans-serif}
@@ -53,6 +53,7 @@ table{width:100%;border-collapse:collapse;min-width:36rem;text-align:left}
 th,td{padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:700 1.05rem "Times New Roman",Times,serif;color:var(--hs)}
 tr:last-child td{border-bottom:0}td:first-child{font-weight:600;white-space:nowrap}
+.nb{min-width:0}.nb th,.nb td{border:0;padding:.45rem 2rem .45rem 0;text-align:left}.nb td:first-child{white-space:normal;font-weight:500}.nb td:last-child{white-space:nowrap}
 .cta{display:flex;flex-wrap:wrap;gap:.7rem}
 .cta a{padding:.65rem 1.2rem;border-radius:99px;border:1px solid var(--a);color:var(--fg);text-decoration:none;font-weight:500;transition:background .2s}
 .cta a:hover{background:var(--a);color:var(--bg)}
@@ -60,20 +61,44 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-size:.9r
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media (max-width:600px){.node{font-size:.75rem;padding:.25rem .6rem}.list li{flex-direction:column;gap:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+body::after{content:"";position:fixed;inset:0;z-index:9;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+@keyframes bl{50%{opacity:0}}
+h2::before{content:"> ";color:var(--a);font:400 .8em var(--mono)}
+h2::after{content:"_";color:var(--a);font:400 .8em var(--mono);animation:bl 1s steps(1) infinite}
+nav a,.chip{font-family:var(--mono);font-size:.8rem}
+.hero .role{font-family:var(--mono);font-size:1.1rem}.role .pr{color:var(--b)}
+.cur{display:inline-block;width:.55em;height:1.05em;background:var(--a);vertical-align:-.15em;margin-left:2px;animation:bl 1s steps(1) infinite}
+.term{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;margin:1.6rem 0 0;font:400 .85rem/1.7 var(--mono);color:var(--fg);overflow-x:auto}.term .c{color:var(--b)}
+.tag{display:block;color:var(--b);font:500 .78rem var(--mono);margin-bottom:.5rem}
+.sk b{font:600 .95rem var(--mono);color:var(--b)}
+.glass:hover{border-color:var(--a);box-shadow:0 0 26px rgba(34,211,238,.12)}
+@media (prefers-reduced-motion:reduce){.cur,h2::after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<nav><b>Sayanti Chowdhury</b><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
+<nav><b>Sayanti Chowdhury</b><div><a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
 <main>
 <header class="hero" id="top">
   <div>
     <h1>Sayanti Chowdhury</h1>
-    <div class="role">Computer Science and Engineering student</div>
-    <p>I build AI and computer-vision projects and lead student developer communities. Senior Microsoft Student Ambassador and Stanford Code in Place Section Leader, studying at Chittagong Independent University (graduating January 2027).</p>
+    
+    <p>I’m a Computer Science and Engineering student who builds AI and computer-vision projects and leads student developer communities. Senior Microsoft Student Ambassador and Stanford Code in Place Section Leader, studying at Chittagong Independent University (graduating January 2027).</p>
     <div class="cta"><a href="#projects">View projects</a><a href="mailto:sayanti.chowdhuryy@gmail.com">Contact me</a></div>
+    <pre class="term"><span class="c">$</span> whoami
+sayanti.chowdhury
+<span class="c">$</span> ./status --open-to
+research, internships, collaboration</pre>
   </div>
 </header>
+
+<section id="focus"><h2>Research focus</h2>
+  <div class="grid">
+    <div class="glass rv"><span class="tag">#artificial-intelligence</span><h3>AI and generative models</h3><p>Prompt engineering, LLMs and NLP. Organized the Hack Together AI Agents hackathon and built AI Storyteller.</p></div>
+    <div class="glass rv"><span class="tag">#computer-vision</span><h3>Computer vision</h3><p>Gesture control, face detection and medical imaging, from Azure AI Virtual Mouse to NeuroDetect.</p></div>
+    <div class="glass rv"><span class="tag">#cybersecurity</span><h3>Cybersecurity</h3><p>Microsoft Bug Bounty Hall of Fame 2024, Microsoft Security Essentials certified, and AI-driven code analysis in CodeShield AI.</p></div>
+  </div>
+</section>
 
 <section id="experience"><h2>Experience</h2>
   <div class="glass job rv"><h3>Microsoft Student Ambassador</h3><div class="m">2022 – Present · <a href="https://mvp.microsoft.com/en-US/studentambassadors/profile/cf67a5c4-c340-4102-bab4-0222fc084c10">Senior Student Ambassador</a></div>
@@ -100,16 +125,19 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-size:.9r
 </section>
 
 <section id="achievements"><h2>Achievements</h2>
-  <ul class="list rv">
-    <li><a href="https://edu.google.accredible.com/9fc02de2-7344-42fc-bb3c-1b1d8b3eb87d#acc.kibAuGLD">Google Certified Educator, Level 2</a><span>2026</span></li>
-    <li><a href="https://edu.google.accredible.com/92e2e382-5f63-49d3-afc0-ebd53a17d8ea#acc.lMWnZYry">Google Certified Educator, Level 1</a><span>2026</span></li>
-    <li><a href="https://techcommunity.microsoft.com/blog/studentdeveloperblog/recognizing-impact-international-womens-day-2025-honorees/4399332?wt.mc_id=studentamb_241410">International Women’s Day 2025 Honoree</a><span>2025</span></li>
-    <li>Google Cloud Arcade, Legend Tier<span>2025</span></li>
-    <li><a href="https://mlx-hack-2025.devpost.com/">MLX Hackathon</a>, Honorable Mention for NeuroDetect<span>2025</span></li>
-    <li><a href="https://devchallenge.devpost.com/">The Dev Challenge</a> with Azure AI Virtual Mouse<span>2025</span></li>
-    <li><a href="https://hack-for-humanity-25.devpost.com/">Hack for Humanity</a> with EcoCalc<span>2025</span></li>
-    <li>Microsoft Bug Bounty, 2024 Hall of Fame<span>2024</span></li>
-  </ul>
+  <div class="rv" style="overflow-x:auto"><table class="nb">
+    <thead><tr><th>Achievement</th><th>Details</th><th>Year</th></tr></thead>
+    <tbody>
+    <tr><td><a href="https://edu.google.accredible.com/9fc02de2-7344-42fc-bb3c-1b1d8b3eb87d#acc.kibAuGLD">Google Certified Educator, Level 2</a></td><td>Certification</td><td>2026</td></tr>
+    <tr><td><a href="https://edu.google.accredible.com/92e2e382-5f63-49d3-afc0-ebd53a17d8ea#acc.lMWnZYry">Google Certified Educator, Level 1</a></td><td>Certification</td><td>2026</td></tr>
+    <tr><td><a href="https://techcommunity.microsoft.com/blog/studentdeveloperblog/recognizing-impact-international-womens-day-2025-honorees/4399332?wt.mc_id=studentamb_241410">International Women’s Day 2025 Honoree</a></td><td>Recognized by Microsoft WGMiT as a Student Ambassador</td><td>2025</td></tr>
+    <tr><td>Google Cloud Arcade</td><td>Legend Tier (Virtual)</td><td>2025</td></tr>
+    <tr><td><a href="https://mlx-hack-2025.devpost.com/">MLX Hackathon</a></td><td>Honorable Mention for NeuroDetect</td><td>2025</td></tr>
+    <tr><td><a href="https://devchallenge.devpost.com/">The Dev Challenge</a></td><td>Participated with Azure AI Virtual Mouse</td><td>2025</td></tr>
+    <tr><td><a href="https://hack-for-humanity-25.devpost.com/">Hack for Humanity</a></td><td>Participated with EcoCalc</td><td>2025</td></tr>
+    <tr><td>Microsoft Bug Bounty</td><td>Hall of Fame (Virtual)</td><td>2024</td></tr>
+    </tbody>
+  </table></div>
   <h3 style="margin:2rem 0 .8rem">Volunteering and community</h3>
   <div class="tw rv"><table>
     <thead><tr><th>Role</th><th>Organization</th><th>Contribution</th><th>Link</th></tr></thead>
@@ -151,8 +179,9 @@ const P=[
 const S={"Languages":"C,C++,Python,Java,JavaScript,C#,PHP","Web":"HTML5,CSS3,React.js,Vue.js,Bootstrap,Tailwind CSS,Django,Node.js,REST APIs","Data and backend":"SQL,MySQL,PostgreSQL,Google Cloud SQL,BigQuery,Firebase","Cloud and DevOps":"Google Cloud,Microsoft Azure,Docker,Kubernetes,IAM,API Management,DevOps","AI and vision":"Prompt Engineering,Generative AI,NLP,LLMs,Computer Vision,Image Processing,Sentiment Analysis","Analytics":"Data Analytics,Data Visualization,Data Streaming,Data Lakes,Data Governance","Graphics":"OpenGL,GLUT","People":"Technical Leadership,Project Management,Communication,Community Engagement"};
 const C=["Microsoft Certified: Azure AI Fundamentals","GitHub Foundation","Postman API Fundamentals Student Expert","Microsoft Security Essentials","Microsoft Azure AI Essentials","Career Essentials in Generative AI","Career Essentials in GitHub","Practical GitHub Copilot","Practical GitHub Actions","Learning Docker","Prompt Engineering (Simplilearn)","Ethics in the Age of Generative AI","Microsoft 365 Copilot and Business Chat","Introduction to Artificial Intelligence","Explore AI Level 1","Lakehouse Data Metadata (Google Cloud)"];
 const $=s=>document.querySelector(s);
-$("#pg").innerHTML=P.map(p=>`<a class="glass tilt rv" href="https://github.com/sayantichy/${p[1]}"><h3>${p[0]}</h3><p>${p[2]}</p></a>`).join("");
-$("#sk").innerHTML=Object.entries(S).map(([k,v])=>`<div class="sk rv"><b>${k}</b><div class="chips">${v.split(",").map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>`).join("");
+const T=["computer-vision","ai-healthcare","computer-vision","edtech","civic-tech","full-stack","graphics","generative-ai","security"];
+$("#pg").innerHTML=P.map((p,i)=>`<a class="glass tilt rv" href="https://github.com/sayantichy/${p[1]}"><span class="tag">#${T[i]}</span><h3>${p[0]}</h3><p>${p[2]}</p></a>`).join("");
+$("#sk").innerHTML=Object.entries(S).map(([k,v])=>`<div class="sk rv"><b>~/${k.toLowerCase().replace(/ /g,"-")}</b><div class="chips">${v.split(",").map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>`).join("");
 $("#cc").innerHTML=C.map(x=>`<span class="chip">${x}</span>`).join("");
 // tilt cards
 document.querySelectorAll(".tilt").forEach(c=>{
@@ -174,6 +203,8 @@ const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),new THREE.MeshBasi
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.8,32,32),new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:.85}));
 const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.015,8,120),new THREE.MeshBasicMaterial({color:c1}));
 ring.rotation.x=Math.PI/2.4;core.add(ico,ball,ring);
+core.add(new THREE.Points(ico.geometry,new THREE.PointsMaterial({color:c1,size:.09})));
+const grid=new THREE.GridHelper(40,40,c2,c2);grid.position.y=-3.6;grid.material.transparent=true;grid.material.opacity=.18;sc.add(grid);
 const N=600,pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*40;
 const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
 const stars=new THREE.Points(g,new THREE.PointsMaterial({color:c2,size:.05,transparent:true,opacity:.5}));sc.add(stars);
@@ -194,7 +225,7 @@ function loop(){
  const sy=scrollY,h=innerHeight,f=Math.min(sy/h,1.5);
  core.rotation.y=t*.5+f*3;core.rotation.x=t*.2+my*.6;
  core.position.set((innerWidth>900?2.8:0)-mx*.3,-f*1.2,0);orbit.position.copy(core.position);
- ball.scale.setScalar(1+Math.sin(t*2)*.05);
+ ball.scale.setScalar(1+Math.sin(t*2)*.05);grid.position.z=(t*1.5)%1;
  stars.rotation.y=t*.04+mx*.2;stars.rotation.x=-f*.3+my*.1;
  cam.position.x+=((mx*1.2)-cam.position.x)*.05;cam.position.y+=((-my*.8)-cam.position.y)*.05;cam.lookAt(0,0,0);
  orbit.rotation.y=t*.4;orbit.rotation.z=.25;
