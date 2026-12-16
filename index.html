@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sayanti Chowdhury – Portfolio</title>
+<meta name="claude:search" content="Personal 3D portfolio website of a computer science student. A rotating Three.js core with orbiting section nodes, tilting project cards, skills, certifications, achievements and contact links. Similar to a developer resume site or interactive CV.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1030;--fg:#eef0ff;--muted:#a4abd4;--a:#7aa7ff;--b:#8fb8ff;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.13);--p1:0x7aa7ff;--p2:0x5eb3a8;--h:#ffc46b;--hs:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1030}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f7fb;--fg:#141a3c;--muted:#4b5380;--a:#1d4ed8;--b:#1d4ed8;--card:rgba(255,255,255,.8);--line:rgba(20,26,60,.14);--p1:0x1d4ed8;--p2:0x0f766e;--h:#b45309;--hs:#0a0f2c}}
+:root[data-theme="dark"]{--bg:#0b1030}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 "Open Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Times New Roman",Times,serif;font-weight:700;margin:0;line-height:1.15}
+h1,h3{color:var(--hs)}h2{color:var(--h)}
+a{color:var(--b);text-decoration-thickness:1px;text-underline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .2s}
+main{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:calc(.8rem + env(safe-area-inset-top,0px)) 1.5rem .8rem;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav b{font:700 1.2rem "Times New Roman",Times,serif;color:var(--hs);white-space:nowrap}nav div{display:flex;gap:1.3rem;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap}nav a:hover{color:var(--fg)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:6rem 1.4rem 3rem}
+.hero>div{max-width:32rem;margin-left:max(0rem,calc((100vw - 60rem)/2))}
+.hero h1{font-size:clamp(2.7rem,6.5vw,4.2rem);font-weight:700;letter-spacing:-.025em}
+.hero .role{color:var(--a);font-weight:500;margin:.9rem 0 .8rem}
+.hero p{color:var(--muted);margin:0 0 1.6rem}
+@media (max-width:900px){#bg{opacity:.4!important}}
+.node{position:fixed;left:0;top:0;z-index:2;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);color:var(--fg);font:500 .85rem "DM Sans",sans-serif;padding:.35rem .8rem;border-radius:99px;cursor:pointer;will-change:transform;transition:opacity .25s,border-color .2s}
+.node:hover,.node:focus-visible{border-color:var(--a);outline:none}
+section{max-width:60rem;margin:0 auto;padding:4.5rem 1.4rem}
+h2{font-size:clamp(2rem,4.5vw,2.9rem);margin-bottom:1.6rem}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.2rem 1.3rem;backdrop-filter:blur(10px)}
+.job{margin-bottom:1rem}
+.job h3{font-size:1.4rem}.job .m{color:var(--muted);font-size:.9rem;margin:.2rem 0 .6rem}
+.job ul{margin:0;padding-left:1.1rem}.job li{margin:.3rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem;perspective:900px}
+.tilt{display:block;color:var(--fg);text-decoration:none;transition:transform .15s,border-color .2s;transform-style:preserve-3d;height:100%}
+.tilt:hover{border-color:var(--a)}
+.tilt h3{font-size:1.25rem;margin-bottom:.4rem;transform:translateZ(30px)}
+.tilt p{margin:0;color:var(--muted);font-size:.93rem;transform:translateZ(15px)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:.2rem .75rem;font-size:.88rem}
+.sk{margin-bottom:1.1rem}.sk b{display:block;margin-bottom:.4rem;font:700 1.15rem "Times New Roman",Times,serif;color:var(--hs)}
+.list{list-style:none;margin:0;padding:0}.list li{padding:.55rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.list span{color:var(--muted);white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:36rem;text-align:left}
+th,td{padding:.75rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 1.05rem "Times New Roman",Times,serif;color:var(--hs)}
+tr:last-child td{border-bottom:0}td:first-child{font-weight:600;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.cta a{padding:.65rem 1.2rem;border-radius:99px;border:1px solid var(--a);color:var(--fg);text-decoration:none;font-weight:500;transition:background .2s}
+.cta a:hover{background:var(--a);color:var(--bg)}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-size:.9rem}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (max-width:600px){.node{font-size:.75rem;padding:.25rem .6rem}.list li{flex-direction:column;gap:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><b>Sayanti Chowdhury</b><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div></nav>
+<main>
+<header class="hero" id="top">
+  <div>
+    <h1>Sayanti Chowdhury</h1>
+    <div class="role">Computer Science and Engineering student</div>
+    <p>I build AI and computer-vision projects and lead student developer communities. Senior Microsoft Student Ambassador and Stanford Code in Place Section Leader, studying at Chittagong Independent University (graduating January 2027).</p>
+    <div class="cta"><a href="#projects">View projects</a><a href="mailto:sayanti.chowdhuryy@gmail.com">Contact me</a></div>
+  </div>
+</header>
+
+<section id="experience"><h2>Experience</h2>
+  <div class="glass job rv"><h3>Microsoft Student Ambassador</h3><div class="m">2022 – Present · <a href="https://mvp.microsoft.com/en-US/studentambassadors/profile/cf67a5c4-c340-4102-bab4-0222fc084c10">Senior Student Ambassador</a></div>
+  <ul><li>Built technical learning communities through advocacy, peer support and student initiatives in AI, cloud and developer tools.</li>
+  <li>Organized <a href="https://www.credly.com/badges/6d748a5e-b103-489b-a311-ff38f743fc69/public_url">Hack Together</a>, an AI Agents hackathon.</li>
+  <li>Served as <a href="https://www.credly.com/badges/a8da91f3-732b-4455-83f9-4fae53e84762/public_url">Gold Lead</a> and <a href="https://www.credly.com/badges/50b7c7dd-c32d-46d6-a616-dec80a1be776/public_url">Project Team Lead</a> for the ambassador project cohort.</li>
+  <li>Led Women and Gender Minorities in Tech (WGMiT) initiatives, and the JS AI Build-a-thon as a <a href="https://www.credly.com/badges/8dfa3825-e3db-4c73-8008-d62d36068dd7/public_url">Troop Leader</a>.</li>
+  <li>Received the <a href="https://www.credly.com/badges/b182bb31-5b65-40d1-ac42-814dabf5276b/public_url">International Women’s Day Nomination Badge</a> for leadership advancing diversity and inclusion in tech.</li></ul></div>
+  <div class="glass job rv"><h3>Section Leader, Code in Place</h3><div class="m">2025 – 2026 · Stanford Online · <a href="https://digitalcredential.stanford.edu/check/8EC4B996BCF2C33CFD654521C3E207641AB926AA0BF2CEB8A72473A748A93216NVhRSFlJQ1dWOHBYSzBkK3VGQkJjMDJuYTJVYjk3MzFwVTBnYk9XbUhJdDhWWjhC">CIP 5</a> &amp; <a href="https://digitalcredential.stanford.edu/check/D47C86B85C40B04C6371DCA4F00644F1C4F9A49778126BAD0F09498988B3610BOHd2UzlMRzhvQ0Y5UUtiS1JjZlFLb3NsS2FxQmJwL0E3eW92RCtTbzFYcVpRdzNO">CIP 6</a></div>
+  <ul><li>Selected for two editions in a row; ran weekly classes and guided learners through Python assignments.</li></ul></div>
+  <div class="glass job rv"><h3>Notion Campus Leader</h3><div class="m">2025 – 2026 · Community leadership</div>
+  <ul><li>Promoted productivity tools and digital organization through peer learning and campus outreach.</li></ul></div>
+  <div class="glass job rv"><h3>CIU Programming Club</h3><div class="m">2024 – 2025 · Coding Mentor &amp; Treasurer</div>
+  <ul><li>B.Sc. in CSE, CGPA 3.5, expected graduation January 2027.</li></ul></div>
+</section>
+
+<section id="projects"><h2>Projects</h2><div class="grid" id="pg"></div></section>
+
+<section id="skills"><h2>Skills</h2><div id="sk"></div></section>
+
+<section id="certs"><h2>Certifications</h2>
+  <div class="chips rv" id="cc"></div>
+  <p class="rv" style="margin-top:1.2rem">Full list of badges and certificates in my <a href="https://www.credly.com/users/sayantichy">Credly wallet</a>.</p>
+</section>
+
+<section id="achievements"><h2>Achievements</h2>
+  <ul class="list rv">
+    <li><a href="https://edu.google.accredible.com/9fc02de2-7344-42fc-bb3c-1b1d8b3eb87d#acc.kibAuGLD">Google Certified Educator, Level 2</a><span>2026</span></li>
+    <li><a href="https://edu.google.accredible.com/92e2e382-5f63-49d3-afc0-ebd53a17d8ea#acc.lMWnZYry">Google Certified Educator, Level 1</a><span>2026</span></li>
+    <li><a href="https://techcommunity.microsoft.com/blog/studentdeveloperblog/recognizing-impact-international-womens-day-2025-honorees/4399332?wt.mc_id=studentamb_241410">International Women’s Day 2025 Honoree</a><span>2025</span></li>
+    <li>Google Cloud Arcade, Legend Tier<span>2025</span></li>
+    <li><a href="https://mlx-hack-2025.devpost.com/">MLX Hackathon</a>, Honorable Mention for NeuroDetect<span>2025</span></li>
+    <li><a href="https://devchallenge.devpost.com/">The Dev Challenge</a> with Azure AI Virtual Mouse<span>2025</span></li>
+    <li><a href="https://hack-for-humanity-25.devpost.com/">Hack for Humanity</a> with EcoCalc<span>2025</span></li>
+    <li>Microsoft Bug Bounty, 2024 Hall of Fame<span>2024</span></li>
+  </ul>
+  <h3 style="margin:2rem 0 .8rem">Volunteering and community</h3>
+  <div class="tw rv"><table>
+    <thead><tr><th>Role</th><th>Organization</th><th>Contribution</th><th>Link</th></tr></thead>
+    <tbody>
+    <tr><td>Ambassador</td><td>Mavericks BlackboxAI</td><td>Community ambassador</td><td>–</td></tr>
+    <tr><td>Ambassador</td><td>GirlScript Summer of Code</td><td>Community ambassador</td><td>–</td></tr>
+    <tr><td>Open-Source Contributor</td><td>Generative AI for Beginners</td><td>Translated learning materials into Bengali to improve accessibility</td><td><a href="https://github.com/sayantichy/generative-ai-with-javascript">GitHub</a></td></tr>
+    <tr><td>Technical Content Creator</td><td>TheAlgoBee</td><td>Creating programming and technology educational content</td><td><a href="https://www.youtube.com/@thealgobee">YouTube</a></td></tr>
+    <tr><td>Technical Writer</td><td>Medium</td><td>Publishing technical articles and learning-focused content</td><td><a href="https://medium.com/@sayantichy">Medium</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="contact"><h2>Get in touch</h2>
+  <p class="rv" style="color:var(--muted);max-width:34rem">Open to research collaborations, internships and community projects in AI, computer vision and security.</p>
+  <div class="cta rv">
+    <a href="mailto:sayanti.chowdhuryy@gmail.com">Email me</a>
+    <a href="https://www.linkedin.com/in/sayantichy/">LinkedIn</a>
+    <a href="https://github.com/sayantichy">GitHub</a>
+    <a href="https://medium.com/@sayantichy">Medium</a>
+    <a href="https://www.youtube.com/@thealgobee">YouTube</a>
+  </div>
+</section>
+</main>
+<footer>© 2026 Sayanti Chowdhury</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const P=[
+["Azure AI Virtual Mouse","AzureAIvirtualMouse","Touchless computer-vision mouse with real-time gesture recognition for hands-free control."],
+["NeuroDetect","NeuroDetect","AI brain-tumor detection from medical images. Honorable Mention at MLX Hackathon."],
+["Face Detection Attendance","faceDetection-based-attendance-system","Automated attendance using face detection and recognition workflows."],
+["LinguaLift","LinguaLift","Language-learning platform built around user-centered design."],
+["Pothole Repair System","Pothole-Repair-System","Civic platform for reporting and tracking pothole repairs."],
+["RaiseSeed","RaiseSeed","Full-stack crowdfunding web portal with user workflows and fundraising logic."],
+["3D City View","3dCityview_ComputerGraphicsProject","Interactive 3D city rendered with OpenGL computer-graphics techniques."],
+["AI Storyteller","AI-Storyteller","Creative AI app for story generation and content creation."],
+["CodeShield AI","CodeShield-AI","Explores AI-driven code analysis and software-security ideas."]];
+const S={"Languages":"C,C++,Python,Java,JavaScript,C#,PHP","Web":"HTML5,CSS3,React.js,Vue.js,Bootstrap,Tailwind CSS,Django,Node.js,REST APIs","Data and backend":"SQL,MySQL,PostgreSQL,Google Cloud SQL,BigQuery,Firebase","Cloud and DevOps":"Google Cloud,Microsoft Azure,Docker,Kubernetes,IAM,API Management,DevOps","AI and vision":"Prompt Engineering,Generative AI,NLP,LLMs,Computer Vision,Image Processing,Sentiment Analysis","Analytics":"Data Analytics,Data Visualization,Data Streaming,Data Lakes,Data Governance","Graphics":"OpenGL,GLUT","People":"Technical Leadership,Project Management,Communication,Community Engagement"};
+const C=["Microsoft Certified: Azure AI Fundamentals","GitHub Foundation","Postman API Fundamentals Student Expert","Microsoft Security Essentials","Microsoft Azure AI Essentials","Career Essentials in Generative AI","Career Essentials in GitHub","Practical GitHub Copilot","Practical GitHub Actions","Learning Docker","Prompt Engineering (Simplilearn)","Ethics in the Age of Generative AI","Microsoft 365 Copilot and Business Chat","Introduction to Artificial Intelligence","Explore AI Level 1","Lakehouse Data Metadata (Google Cloud)"];
+const $=s=>document.querySelector(s);
+$("#pg").innerHTML=P.map(p=>`<a class="glass tilt rv" href="https://github.com/sayantichy/${p[1]}"><h3>${p[0]}</h3><p>${p[2]}</p></a>`).join("");
+$("#sk").innerHTML=Object.entries(S).map(([k,v])=>`<div class="sk rv"><b>${k}</b><div class="chips">${v.split(",").map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>`).join("");
+$("#cc").innerHTML=C.map(x=>`<span class="chip">${x}</span>`).join("");
+// tilt cards
+document.querySelectorAll(".tilt").forEach(c=>{
+ c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*6}deg) rotateX(${-y*6}deg)`});
+ c.addEventListener("pointerleave",()=>c.style.transform="");
+});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// 3D scene
+try{
+const cs=getComputedStyle(document.documentElement);
+const c1=parseInt(cs.getPropertyValue("--p1"))||0xffb454,c2=parseInt(cs.getPropertyValue("--p2"))||0x5eead4;
+const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,100);cam.position.z=7;
+const core=new THREE.Group();sc.add(core);
+const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),new THREE.MeshBasicMaterial({color:c2,wireframe:true,transparent:true,opacity:.7}));
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.8,32,32),new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:.85}));
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.015,8,120),new THREE.MeshBasicMaterial({color:c1}));
+ring.rotation.x=Math.PI/2.4;core.add(ico,ball,ring);
+const N=600,pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*40;
+const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+const stars=new THREE.Points(g,new THREE.PointsMaterial({color:c2,size:.05,transparent:true,opacity:.5}));sc.add(stars);
+// orbiting section nodes
+const orbit=new THREE.Group();sc.add(orbit);
+const L=[["Experience","experience"],["Projects","projects"],["Skills","skills"],["Certifications","certs"],["Achievements","achievements"],["Contact","contact"]];
+const nodes=L.map((l,i)=>{
+ const m=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshBasicMaterial({color:i%2?c1:c2}));
+ const a=i/L.length*Math.PI*2;m.userData.a=a;orbit.add(m);
+ return{m}});
+let mx=0,my=0,t=0;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();cam.position.z=innerWidth<700?10:7}
+size();addEventListener("resize",size);
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,v=new THREE.Vector3();
+function loop(){
+ requestAnimationFrame(loop);t+=rm?.001:.01;
+ const sy=scrollY,h=innerHeight,f=Math.min(sy/h,1.5);
+ core.rotation.y=t*.5+f*3;core.rotation.x=t*.2+my*.6;
+ core.position.set((innerWidth>900?2.8:0)-mx*.3,-f*1.2,0);orbit.position.copy(core.position);
+ ball.scale.setScalar(1+Math.sin(t*2)*.05);
+ stars.rotation.y=t*.04+mx*.2;stars.rotation.x=-f*.3+my*.1;
+ cam.position.x+=((mx*1.2)-cam.position.x)*.05;cam.position.y+=((-my*.8)-cam.position.y)*.05;cam.lookAt(0,0,0);
+ orbit.rotation.y=t*.4;orbit.rotation.z=.25;
+ const vis=Math.max(0,1-sy/(h*.6));
+ nodes.forEach(n=>{
+  const a=n.m.userData.a;n.m.position.set(Math.cos(a)*2.7,0,Math.sin(a)*2.7);
+ });
+ cv.style.opacity=Math.max(.22,1-f*.8);
+ R.render(sc,cam);
+}
+loop();
+}catch(e){console.error("WebGL unavailable",e)}
+</script>
+</body>
+</html>
